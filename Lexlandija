@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Izziv: Jarin Svit – pesnik ustave</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 2rem;
+      line-height: 1.6;
+      color: #333;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1, h2, h3 {
+      color: #222;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 1rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    button {
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+    #timer {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 1rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> IZZIV: Jarin Svit – pesnik ustave</h1>
+
+    <p>Spoznajte Jarina Svita – pesnika pravic.
+V osrčju Lexlandije, pod sencami gora, živi Jarin Svit – tih mož z ostrim umom in še ostrejšim peresom. Rojen v mestecu Valtišče, daleč od bleščave prestolnice, že od malih nog v svojih verzih brani tiste, ki jih oblast rada presliši. Danes njegove pesmi odmevajo kot glas upora, opomina in upanja.
+Vsaka pesem skriva pravico – in vsaka pravica svoj člen v Ustavi Republike Lexlandije. Tvoja naloga je, da jih razkriješ. Ko pravilno določiš ustrezne člene in jih razporediš po velikosti, boš sestavil ključ, ki te bo vodil naprej..</p>
+
+    <h2> Tvoja naloga:</h2>
+    <ul>
+      <li>Preberi pesmi in ugotovi, na katere <strong>člene ustave</strong> se nanašajo.</li>
+      <li>Vnesi člene v <strong>naraščajočem vrstnem redu</strong> (npr. 14, 17, 34 → geslo: 141734).</li>
+      <li>Vnesi geslo spodaj za nadaljevanje.</li>
+    </ul>
+
+    <input type="text" id="geslo" placeholder="Vnesi geslo (primer: 141734)" />
+    <button onclick="preveriGeslo()">Preveri geslo</button>
+
+    <div id="rezultat" class="result"></div>
+    <div id="timer"> Čas: <span id="cas">60:00</span></div>
+  </div>
+
+  <audio id="audioSuccess" src="https://www.dropbox.com/scl/fi/7g4z0z23m0usn1ko0yjnr/success-1-6297.mp3?rlkey=iuwikyqcech74k8o57cnkwpvm&st=vnt4q1vt&raw=1"></audio>
+  <audio id="audioFail" src="https://www.dropbox.com/scl/fi/jfhls6hjj9fjqwzp71mb2/mixkit-sad-game-over-trombone-471.wav?rlkey=42s48pbnl8wo2xkhmduj7u8we&st=i891c4l1&raw=1"></audio>
+
+  <script>
+    let totalSeconds = 60 * 60; // 60 minut
+    const timerDisplay = document.getElementById("cas");
+    const rezultat = document.getElementById("rezultat");
+    const audioSuccess = document.getElementById("audioSuccess");
+    const audioFail = document.getElementById("audioFail");
+    let timerInterval = null;
+
+    function updateTimer() {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+      if (totalSeconds <= 0) {
+        clearInterval(timerInterval);
+        rezultat.textContent = " Čas je potekel!";
+        rezultat.className = "result incorrect";
+        document.querySelector("button").disabled = true;
+      }
+      totalSeconds--;
+    }
+
+    timerInterval = setInterval(updateTimer, 1000);
+    updateTimer();
+
+    function preveriGeslo() {
+      const vnos = document.getElementById("geslo").value.trim();
+
+      if (vnos === "141734") {
+        rezultat.textContent = "Geslo je pravilno! Nadaljujte na naslednji izziv ";
+        rezultat.className = "result correct";
+        audioSuccess.play();
+        clearInterval(timerInterval);
+        document.querySelector("button").disabled = true;
+      } else {
+        rezultat.textContent = "Napačno geslo. Poskusi znova.";
+        rezultat.className = "result incorrect";
+        audioFail.play();
+        // Dodaj 5 minut (300 sekund) ob napačnem odgovoru
+        totalSeconds += 300;
+      }
+    }
+  </script>
+</body>
+</html>
